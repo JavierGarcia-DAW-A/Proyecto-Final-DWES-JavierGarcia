@@ -27,7 +27,12 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () { 
-    Route::resource('vacaciones', VacacionController::class)->parameters(['vacaciones' => 'vacacion'])->except(['index', 'show']);
     Route::get('/users/create-advanced', [App\Http\Controllers\UserManagementController::class, 'create'])->name('users.create_advanced');
     Route::post('/users/create-advanced', [App\Http\Controllers\UserManagementController::class, 'store'])->name('users.store_advanced');
+});
+
+Route::middleware(['auth', 'role:admin,advanced'])->group(function () {
+    Route::prefix('admin')->group(function () {
+        Route::resource('vacaciones', VacacionController::class)->parameters(['vacaciones' => 'vacacion'])->except(['index', 'show']);
+    });
 });
